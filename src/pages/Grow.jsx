@@ -10,22 +10,9 @@ export default function Grow() {
       <div>
         <h1 className="h1-header">Growth</h1>
         <p className="main-description">
-          written pieces, books I'm into, & other things that interest me.
+          books I'm into, & other things that interest me.
         </p>
       </div>
-      <hr className="section-divider" />
-
-      <div>
-        <h2 className="h2-header">Written Pieces</h2>
-        <p className="sub-description">some personal, reflective, and random</p>
-        <div className="content-list">
-          <div>
-            <Link to="/quote" className="writing">Quotes</Link>
-          </div>
-
-        </div>
-      </div>
-
       <hr className="section-divider" />
 
       <div>

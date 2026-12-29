@@ -78,10 +78,6 @@
     @apply hover:font-bold hover:text-blue-500 transition-all cursor-pointer;
   }
 
-  .writing {
-    @apply hover:font-bold hover:text-pink-500 transition-all cursor-pointer; 
-  }
-
   /* Home Page Specific */
   .social-icons-container {
     @apply absolute top-6 right-6 flex gap-4 text-2xl text-slate-700 dark:text-slate-200;
