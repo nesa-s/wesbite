@@ -23,6 +23,7 @@ export default function Umich() {
             <div>EECS 281: Data Structures and Algorithms</div>
             <div>EECS 370: Computer Organization</div>
             <div>EECS 445: Intro to Machine Learning</div>
+            <div>EECS 482: Introduction to Operating Systems</div>
             <div>EECS 485: Web Systems</div>
             <div>FIN 302: Making Financial Decisions</div>
             <div>Piano 110: Beginning Piano</div>
@@ -77,7 +78,14 @@ export default function Umich() {
               </span>
             </div>
             <div>
-              <span className="project-link">SpaceXAI</span>{" "}
+              <a
+                href="https://spacexsi.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-link"
+              >
+                SpaceXAI
+              </a>{" "}
               <span className="bullet-text">• Campus Lead</span>{" "}
               <span className="italic-description">
                 — Leading campus engagement and community for SpaceXAI
