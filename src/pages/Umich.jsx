@@ -22,9 +22,11 @@ export default function Umich() {
             <div>EECS 280: Programming and Intro Data Structures</div>
             <div>EECS 281: Data Structures and Algorithms</div>
             <div>EECS 370: Computer Organization</div>
+            <div>EECS 408: Advanced OS Projects</div>
             <div>EECS 445: Intro to Machine Learning</div>
             <div>EECS 482: Introduction to Operating Systems</div>
             <div>EECS 485: Web Systems</div>
+            <div>EECS 498: UI Development Using Agentic AI</div>
             <div>FIN 302: Making Financial Decisions</div>
             <div>Piano 110: Beginning Piano</div>
             <div>ENTR 407: Entrepreneurship Hour with Center for Entrepreneurship</div>
