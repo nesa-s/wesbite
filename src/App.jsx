@@ -1,9 +1,8 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Home from "./pages/Home";
 import Build from "./pages/Build";
 import Grow from "./pages/Grow";
 import Umich from "./pages/Umich";
-import Quote from "./pages/written/quote";
 
 export default function App() {
   return (
@@ -12,8 +11,7 @@ export default function App() {
       <Route path="/build" element={<Build />} />
       <Route path="/grow" element={<Grow />} />
       <Route path="/umich" element={<Umich />} />
-      <Route path="/quote" element={<Quote />} />
+      <Route path="/quote" element={<Navigate to="/grow" replace />} />
     </Routes>
   );
 }
-
