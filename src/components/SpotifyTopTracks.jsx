@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 
 const RANGES = [
-  { value: "short_term", label: "Past month" },
+  { value: "short_term", label: "1 month" },
   { value: "medium_term", label: "6 months" },
-  { value: "long_term", label: "Past year" },
+  { value: "long_term", label: "1 year" },
 ];
 
 export default function SpotifyTopTracks() {

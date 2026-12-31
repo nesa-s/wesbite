@@ -105,8 +105,7 @@ export default function Grow() {
       <hr className="section-divider" />
 
       <div>
-        <h2 className="sub-description">On rotation</h2>
-  <p className="sub-description">my top songs lately</p>
+        <h2 className="sub-description">On rotation - my top songs lately</h2>
   <SpotifyTopTracks />
 </div>
     </div>
