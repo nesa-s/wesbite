@@ -98,7 +98,7 @@ export default function Grow() {
 
       <div>
         <h2 className="h2-header">Music</h2>
-        <p className="sub-description">what I'm listening to right now on spotify</p>
+        <p className="sub-description">what I'm listening to right now</p>
         <SpotifyNowPlaying />
       </div>
 
