@@ -20,7 +20,7 @@ export default function Home() {
         }
       />
       <div className="top-left-text">
-        <p> click on the purple text for more :)</p>
+        <p> click the purple for more :)</p>
       </div>
       <div className="bottom-left-text">
         <p>
