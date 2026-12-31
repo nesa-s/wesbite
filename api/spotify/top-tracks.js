@@ -4,12 +4,9 @@ import {
   formatTopTracks,
 } from "../lib/spotify.js";
 
-const CACHE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
-
-let cache = {
-  payload: null,
-  fetchedAt: 0,
-};
+const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+const RANGES = ["short_term", "medium_term", "long_term"];
+const cache = {};
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
@@ -17,31 +14,25 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  try {
-    const now = Date.now();
-    const cacheValid = cache.payload && now - cache.fetchedAt < CACHE_TTL_MS;
+  const range = RANGES.includes(req.query.range)
+    ? req.query.range
+    : "short_term";
 
-    if (cacheValid) {
-      res.setHeader("Cache-Control", "public, max-age=3600");
-      return res.status(200).json(cache.payload);
+  try {
+    const cached = cache[range];
+    if (!cached || Date.now() - cached.fetchedAt > CACHE_TTL_MS) {
+      const accessToken = await refreshAccessToken();
+      const tracks = await fetchTopTracks(accessToken, range);
+      cache[range] = {
+        tracks: formatTopTracks(tracks),
+        fetchedAt: Date.now(),
+      };
     }
 
-    const accessToken = await refreshAccessToken();
-    const tracks = await fetchTopTracks(accessToken);
-    const payload = {
-      tracks: formatTopTracks(tracks),
-      updatedAt: new Date().toISOString(),
-      source: "Spotify",
-    };
-
-    cache = { payload, fetchedAt: now };
-
     res.setHeader("Cache-Control", "public, max-age=3600");
-    return res.status(200).json(payload);
+    return res.status(200).json({ tracks: cache[range].tracks });
   } catch (error) {
-    const status = error.status ?? 500;
-    return res.status(status).json({
-      error: error.message ?? "Failed to fetch top tracks from Spotify",
-    });
+    console.error(error);
+    return res.status(500).json({ error: "Could not load top tracks" });
   }
 }

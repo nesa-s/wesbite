@@ -39,6 +39,10 @@ export async function spotifyFetch(url, accessToken, attempt = 0) {
     await sleep(delayMs);
     return spotifyFetch(url, accessToken, attempt + 1);
   }
+  
+  if (response.status === 204) {
+    return null;
+  }
 
   if (!response.ok) {
     const message = await parseSpotifyError(response);
@@ -123,10 +127,10 @@ export function buildAuthorizeUrl(redirectUri, state) {
   return `https://accounts.spotify.com/authorize?${params}`;
 }
 
-export async function fetchTopTracks(accessToken) {
+export async function fetchTopTracks(accessToken, timeRange = "short_term") {
   const params = new URLSearchParams({
     limit: "5",
-    time_range: "short_term",
+    time_range: timeRange,
   });
 
   return spotifyFetch(`${API_BASE}/me/top/tracks?${params}`, accessToken);

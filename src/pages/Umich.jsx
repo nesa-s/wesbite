@@ -74,7 +74,7 @@ export default function Umich() {
               >
                 V1
               </a>{" "}
-              <span className="bullet-text">• Community Team • W25 Product Studio</span>{" "}
+              <span className="bullet-text">• Head of Community  • W25 Product Studio</span>{" "}
               <span className="italic-description">
                 — Largest community of student builders on campus
               </span>

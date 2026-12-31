@@ -15,7 +15,6 @@ export default function SpotifyNowPlaying() {
 
         if (!response.ok) {
           if (!cancelled) {
-            setTrack(null);
             setLoading(false);
           }
           return;
@@ -30,7 +29,6 @@ export default function SpotifyNowPlaying() {
         }
       } catch {
         if (!cancelled) {
-          setTrack(null);
           setLoading(false);
         }
       }

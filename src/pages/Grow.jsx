@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SpotifyNowPlaying from "../components/SpotifyNowPlaying";
+import SpotifyTopTracks from "../components/SpotifyTopTracks";
 
 export default function Grow() {
   return (
@@ -100,6 +101,14 @@ export default function Grow() {
         <p className="sub-description">what I'm listening to right now on spotify</p>
         <SpotifyNowPlaying />
       </div>
+
+      <hr className="section-divider" />
+
+      <div>
+        <h2 className="sub-description">On rotation</h2>
+  <p className="sub-description">my top songs lately</p>
+  <SpotifyTopTracks />
+</div>
     </div>
   </div>
   );

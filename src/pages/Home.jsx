@@ -24,7 +24,7 @@ export default function Home() {
       </div>
       <div className="bottom-left-text">
         <p>
-          reach me at: nesas
+          reach me: nesas
           <span className="font-semibold">[at]</span>
           umich
           <span className="font-semibold">[dot]</span>
