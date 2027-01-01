@@ -30,4 +30,19 @@ export default [
       ],
     },
   },
+  {
+    files: ['api/**/*.js', 'tests/**/*.js'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
+  {
+    files: ['scripts/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        GM_xmlhttpRequest: 'readonly',
+      },
+    },
+  },
 ]
