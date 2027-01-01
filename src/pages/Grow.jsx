@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import KrillionStats from "../components/KrillionStats";
 import SpotifyNowPlaying from "../components/SpotifyNowPlaying";
 import SpotifyTopTracks from "../components/SpotifyTopTracks";
 
@@ -108,6 +109,24 @@ export default function Grow() {
         <h2 className="sub-description">On rotation - my top songs lately</h2>
   <SpotifyTopTracks />
 </div>
+
+      <KrillionStats>
+        <hr className="section-divider" />
+        <div>
+          <h2 className="h2-header">Krillion</h2>
+          <p className="sub-description">
+            my stats from the daily game,{" "}
+            <a
+              href="https://krillion.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="purple-hover"
+            >
+              play here
+            </a>
+          </p>
+        </div>
+      </KrillionStats>
     </div>
   </div>
   );
